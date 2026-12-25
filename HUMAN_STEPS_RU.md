@@ -1,19 +1,11 @@
 # Шаги, требующие аккаунта владельца
 
-Всё, что можно было сделать локально и в Vercel, уже выполнено и проверено. Ниже — только действия, требующие ваших аккаунтов:
+Репозиторий на GitHub уже запушен (`https://github.com/amurapan/bug-or-slip`), production-версия на Vercel выложена и проверена (`https://bug-or-slip.vercel.app`). Остались только действия в ваших внешних аккаунтах:
 
-1. **GitHub-репозиторий и push (если репозиторий ещё не создан):**
-   - Создайте публичный репозиторий `amurapan/bug-or-slip` на GitHub (код должен быть публичным по правилам ForgeHacks).
-   - Выполните в папке `/home/kudo/winning-hackathons/forgehacks`:
-     ```bash
-     git remote add origin git@github.com:amurapan/bug-or-slip.git
-     git push -u origin main
-     ```
+1. **Загрузка видео:**
+   - Загрузите файл `submission/video.mp4` (2:20, 1920×1080, с вшитыми английскими субтитрами; `submission/captions.srt` также готов) на YouTube (Unlisted или Public) или Vimeo.
 
-2. **Загрузка видео:**
-   - Загрузите файл `submission/video.mp4` (2:20, 1920×1080, с вшитыми субтитрами; файл `submission/captions.srt` также готов) на YouTube (Unlisted или Public) или Vimeo.
-
-3. **Форма Devpost (`ForgeHacks December 2026`):**
+2. **Форма Devpost (`ForgeHacks December 2026`):**
    - Откройте форму заявки на Devpost (трек **AI + Education**).
    - Вставьте готовые тексты из `submission/DEVPOST.md`.
    - Укажите ссылки:
