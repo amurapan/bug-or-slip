@@ -1,9 +1,10 @@
-# Bug or Slip — Video Script (2:20)
+# Bug or Slip — Video Script (~1:35)
 
-- **0:00–0:15**: `50 − 38 = 28`. "Wrong. But why?"
-- **0:15–0:50**: 28 distinct behaviors survive out of 76 (405 rules). Engine picks the highest-entropy follow-up question and crosses out eliminated rules.
-- **0:50–1:10**: One candidate remains; prediction is locked before testing; child's answer matches -> `Confirmed` + column trace + screened micro-lesson.
-- **1:10–1:30**: `Says one thing, does another`: Groq `gpt-oss-120b` classifies child's words into 1 of 14 IDs; code reports `Words and work disagree` without altering the candidate set.
-- **1:30–1:45**: `Just slips`: mixed errors -> `NO_SINGLE_RULE` (honest refusal).
-- **1:45–2:10**: Real evaluation results from `eval/results/` (67/67 in-library, 10/10 out-of-library rejected, 3/1800 false confirmed on random slips, 19/20 held-out words, 24/24 engine vs 0/24 LLM on same 5 starting answers).
-- **2:10–2:20**: Title, `https://bug-or-slip.vercel.app`, "Bug or slip? Now you can tell."
+- **0:00–0:06**: Title slide `50 − 38 = 28` (red `28`). "A child wrote this. A red X says it is wrong. It does not say why."
+- **0:06–0:23**: Live app (`One answer, several reasons`). 28 rules in the library produce `28`. Engine picks `333 − 64`; child enters `331` and clicks `Check`.
+- **0:23–0:45**: `Candidate`: 27 rules are crossed out, 1 remains (`small=flip`). Engine locks prediction `12` for `20 − 12`. Child enters `12`, clicks `Verify` -> `Confirmed`.
+- **0:45–0:53**: Scroll to `3. The answer`: column-by-column trace and short micro-lesson (`Written by AI, screened by code`).
+- **0:53–1:09**: `Says one thing, does another`: AI classifies child's words (`"i borrowed one ten..."`); code checks it against the math -> `Words and work disagree`. AI never picks the diagnosis or writes a number.
+- **1:09–1:16**: `Just slips`: mixed errors -> `NO_SINGLE_RULE` (honest refusal).
+- **1:16–1:28**: Evaluation summary slide from `eval/results/`: `67 / 67` in-library confirmed, `10 / 10` out-of-library refused, `3 / 1,800` false diagnoses on random slips, `24 / 24` engine vs `3 right, 5 wrong, 16 unclear` (0 no reply) for the AI model alone on the same 5 starting answers.
+- **1:28–1:35**: Closing card: `Bug or Slip`, `bug-or-slip.vercel.app`. "Bug or slip? Now you can tell."

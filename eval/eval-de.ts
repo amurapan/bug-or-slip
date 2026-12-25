@@ -32,7 +32,7 @@ async function callGroq(
   user: string,
   maxTokens = 600
 ): Promise<string> {
-  for (let attempt = 0; attempt < 3; attempt++) {
+  for (let attempt = 0; attempt < 5; attempt++) {
     const resp = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
       headers: {
@@ -50,7 +50,7 @@ async function callGroq(
         ],
       }),
     });
-    if (resp.status === 429 && attempt < 2) {
+    if (resp.status === 429 && attempt < 4) {
       console.log('Hit 429 TPM/RPM limit, waiting 30s before retry...');
       await sleep(30_000);
       continue;
@@ -59,9 +59,16 @@ async function callGroq(
       throw new Error(`Groq HTTP ${resp.status}`);
     }
     const data = (await resp.json()) as {
-      choices?: Array<{ message?: { content?: string } }>;
+      choices?: Array<{ finish_reason?: string; message?: { content?: string } }>;
     };
-    return data.choices?.[0]?.message?.content ?? '';
+    const choice = data.choices?.[0];
+    const content = choice?.message?.content ?? '';
+    // A truncated or empty reply is a failed call, never an "unclear" answer.
+    if (!content.trim() || choice?.finish_reason === 'length') {
+      console.log(`No usable reply (finish_reason=${choice?.finish_reason})`);
+      return '';
+    }
+    return content;
   }
   throw new Error('Groq failed after retries');
 }
@@ -83,7 +90,9 @@ Classify EACH item below. Return a single JSON object mapping each item ID to it
     const predicted =
       typeof val === 'string' && (VALID_BELIEF_IDS as readonly string[]).includes(val)
         ? val
-        : 'none';
+        : typeof val === 'string'
+          ? 'none'
+          : 'no_answer';
     return {
       id: it.id,
       text: it.text,
@@ -131,12 +140,14 @@ async function runEvalD(apiKey: string) {
     tuning: {
       total: tuningResults.length,
       correct: tuningCorrect,
+      noAnswer: tuningResults.filter((r) => r.predicted === 'no_answer').length,
       errors: tuningResults.filter((r) => !r.correct),
       cases: tuningResults,
     },
     heldOut: {
       total: heldOutResults.length,
       correct: heldOutCorrect,
+      noAnswer: heldOutResults.filter((r) => r.predicted === 'no_answer').length,
       errors: heldOutResults.filter((r) => !r.correct),
       cases: heldOutResults,
     },
@@ -192,6 +203,9 @@ function engineWithClarifyingQuestions(target: BehaviorEntry) {
   return { correct: false, confidentWrong: false, extraQuestions };
 }
 
+// Three students per call leaves room for the model's reasoning tokens.
+const E_BATCH = 3;
+
 async function runEvalE(apiKey: string) {
   // Pick 24 students from A: 8 with 1 dev, 8 with 2 dev, 8 with 3 dev
   const dev1 = BEHAVIORS.filter((b) => b.deviations === 1).slice(0, 8);
@@ -211,8 +225,8 @@ For each student S01..S24 in the batch, choose the ONE rule ID that reproduces A
 Respond ONLY with a JSON object mapping student ID to rule ID or "unclear", e.g. {"S01":"small=flip","S02":"unclear"}.`;
 
   const llmPredictions = new Map<string, string>();
-  for (let i = 0; i < sample24.length; i += 6) {
-    const batch = sample24.slice(i, i + 6);
+  for (let i = 0; i < sample24.length; i += E_BATCH) {
+    const batch = sample24.slice(i, i + E_BATCH);
     const userMsg = batch
       .map((b, idx) => {
         const sid = `S${String(i + idx + 1).padStart(2, '0')}`;
@@ -223,14 +237,15 @@ Respond ONLY with a JSON object mapping student ID to rule ID or "unclear", e.g.
       })
       .join('\n');
 
-    const raw = await callGroq(apiKey, systemPrompt, userMsg, 500);
+    const raw = await callGroq(apiKey, systemPrompt, userMsg, 3500);
     const obj = extractJsonObject(raw) ?? {};
     batch.forEach((_, idx) => {
       const sid = `S${String(i + idx + 1).padStart(2, '0')}`;
       const val = obj[sid];
-      llmPredictions.set(sid, typeof val === 'string' ? val : 'unclear');
+      llmPredictions.set(sid, typeof val === 'string' ? val : 'no_answer');
     });
-    if (i + 6 < sample24.length) await sleep(25000);
+    console.log(batch.map((b, idx) => `${b.id} -> ${llmPredictions.get(`S${String(i + idx + 1).padStart(2, '0')}`)}`).join(' | '));
+    if (i + E_BATCH < sample24.length) await sleep(45000);
   }
 
   const cases = sample24.map((target, idx) => {
@@ -253,9 +268,9 @@ Respond ONLY with a JSON object mapping student ID to rule ID or "unclear", e.g.
     const engineWithQ = engineWithClarifyingQuestions(target);
 
     // LLM on the same 5 starting answers
-    const llmChoice = llmPredictions.get(sid) ?? 'unclear';
+    const llmChoice = llmPredictions.get(sid) ?? 'no_answer';
     const llmRight = llmChoice === target.id;
-    const llmConfidentWrong = llmChoice !== 'unclear' && llmChoice !== target.id;
+    const llmConfidentWrong = llmChoice !== 'unclear' && llmChoice !== 'no_answer' && llmChoice !== target.id;
 
     return {
       studentId: sid,
@@ -285,6 +300,7 @@ Respond ONLY with a JSON object mapping student ID to rule ID or "unclear", e.g.
       llmRight: cases.filter((c) => c.llmRight).length,
       llmConfidentWrong: cases.filter((c) => c.llmConfidentWrong).length,
       llmUnclear: cases.filter((c) => c.llmChoice === 'unclear').length,
+      llmNoAnswer: cases.filter((c) => c.llmChoice === 'no_answer').length,
       engineRight: cases.filter((c) => c.engineSameRight).length,
       engineConfidentWrong: cases.filter((c) => c.engineSameConfidentWrong).length,
       engineUnclear: cases.filter((c) => c.engineSameDataChoice === 'unclear').length,

@@ -78,7 +78,7 @@ export async function callGroqChat(
     model: 'openai/gpt-oss-120b',
     reasoning_effort: 'low',
     temperature: 0,
-    max_tokens: 300,
+    max_tokens: 1200,
     messages: [
       { role: 'system', content: systemPrompt },
       { role: 'user', content: userPrompt },
@@ -107,9 +107,13 @@ export async function callGroqChat(
         return { ok: false, status: resp.status, content: '' };
       }
       const data = (await resp.json()) as {
-        choices?: Array<{ message?: { content?: string } }>;
+        choices?: Array<{ finish_reason?: string; message?: { content?: string } }>;
       };
-      const content = data.choices?.[0]?.message?.content ?? '';
+      const choice = data.choices?.[0];
+      const content = choice?.message?.content ?? '';
+      if (!content.trim() || choice?.finish_reason === 'length') {
+        return { ok: false, status: 502, content: '' };
+      }
       return { ok: true, status: 200, content };
     } catch {
       clearTimeout(timer);

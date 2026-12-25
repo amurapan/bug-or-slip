@@ -13,7 +13,7 @@
   - C (`eval-c.json`): 10/10 правил вне библиотеки отвергнуты (`NO_SINGLE_RULE`), 0/10 ложных `CONFIRMED`.
 - [x] **LLM API (`api/words.ts`, `api/lesson.ts`) и измерения D–E (`eval/eval-de.ts`)**:
   - D (`eval-d.json`): 19/20 tuning, 19/20 held-out (синтетические фразы, пакеты по 10).
-  - E (`eval-e.json`): на тех же 5 стартовых ответах 24 учеников: `gpt-oss-120b` — 0/24 верно (24 `unclear`), движок — 24/24 верно (0 ложных). С уточняющими вопросами: 24/24 `CONFIRMED`, max 1 доп. вопрос.
+  - E (`eval-e.json`): на тех же 5 стартовых ответах 24 учеников: `gpt-oss-120b` — 3/24 верно, 5/24 уверенно неверно, 16/24 `unclear`, 0 без ответа; движок — 24/24 верно (0 ложных). С уточняющими вопросами: 24/24 `CONFIRMED`, max 1 доп. вопрос.
 - [x] **Интерфейс и E2E (`tests/e2e.spec.ts`)**: сборка `npm run build` и Playwright-тесты в Chromium пройдены, на 360px нет горизонтального скролла, ключа в `dist/` нет.
 - [x] **Production (Vercel)**: выложено на `https://bug-or-slip.vercel.app`, проверены `GET /` (200), `POST /api/words` (200), `POST /api/lesson` (200), все 4 примера, `Try to fool it`, мобильная ширина 360px.
 - [x] **Материалы (`README.md`, `submission/`)**: README, `DEVPOST.md`, `VIDEO_SCRIPT.md`, `captions.srt`, обложка `1500×1000`, 5 скриншотов и видео `submission/video.mp4` (140 с).

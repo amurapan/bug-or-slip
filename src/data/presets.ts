@@ -22,7 +22,7 @@ export const PRESETS: PresetExample[] = [
   {
     id: 'one-answer',
     label: 'One answer, several reasons',
-    summary: '50 − 38 = 28 fits 28 rules; next question 52 − 38 splits them.',
+    summary: '50 − 38 = 28 fits 28 rules; next question 333 − 64 splits them.',
     problems: [{ a: 50, b: 38, answer: 28 }],
     words: '',
   },

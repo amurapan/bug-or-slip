@@ -1,0 +1,15 @@
+.env
+node_modules/
+__pycache__/
+.venv/
+dist/
+.vercel
+.env*
+test-results/
+*.tsbuildinfo
+.vercel/
+submission/video-raw/
+AGENTS.md
+ANTIGRAVITY_TASK_RU.md
+AGY_FIX_RU.md
+HUMAN_STEPS_RU.md

@@ -4,7 +4,7 @@
 Bug or Slip
 
 ## Tagline (199 chars max)
-Find the exact rule behind a child's wrong subtraction answers, test it with a locked prediction, and check whether their words match their math.
+Find the rule behind a child's wrong subtraction answers, then prove it with a prediction.
 
 ## Track
 AI + Education
@@ -12,10 +12,10 @@ AI + Education
 ## Links
 - **Live App:** https://bug-or-slip.vercel.app
 - **GitHub Repository:** https://github.com/amurapan/bug-or-slip
-- **Demo Video:** `submission/video.mp4`
+- **Demo Video:** *(YouTube link will be added after upload; local file: `submission/video.mp4`)*
 
 ## Inspiration
-When a child writes `50 − 38 = 28`, a red X only says they got it wrong—not why. A random slip and a systematic misconception ("I always subtract the smaller digit from the bigger digit") look identical on a single problem, yet they require completely different help. Inspired by classic procedural bug research (BUGGY, Brown & Burton 1978), we wanted a fast, honest diagnostic tool any teacher or parent can open in a browser without logging in.
+When a child writes `50 − 38 = 28`, a red X only says the answer is wrong—not why. A careless slip and a consistent wrong habit ("I always take the smaller digit from the bigger one") look identical on a single problem, yet they need completely different help. We wanted a simple browser tool that lets any teacher or parent see what rule a child is following, test it on one more problem, and know for sure whether it is a repeatable bug or just a slip.
 
 ## What it does
 Bug or Slip takes 1–12 three-digit column subtraction problems (`0–999`), filters an exact library of **76 distinct behaviors** (clustered from 405 combinations of 5 column rules), and:
@@ -31,7 +31,7 @@ Bug or Slip takes 1–12 three-digit column subtraction problems (`0–999`), fi
 - **Notebook UI:** React + TypeScript + Tailwind CSS styled like grid notebook paper with monospace digits, teacher-pen red, prediction blue, 4 one-click presets, and a **Try to fool it** hidden-rule simulator.
 
 ## Challenges we ran into
-Our biggest technical lesson was taking rule search **away** from the LLM. When we asked `openai/gpt-oss-120b` to infer subtraction rules directly from 5 examples in a 24-student benchmark, it returned `unclear` on **24 / 24** students (**0** right), whereas our exact engine solved **24 / 24** on the exact same 5 starting answers. Keeping the LLM strictly for natural-language classification and screened micro-lessons made the system both faster and mathematically honest.
+Our biggest technical lesson was taking rule search **away** from the LLM. When we asked `openai/gpt-oss-120b` to infer subtraction rules directly from 5 examples in a 24-student benchmark, it got **3 / 24** right, **5 / 24** confidently wrong, **16 / 24** `unclear`, and **0** no-reply, whereas our exact engine solved **24 / 24** on the exact same 5 starting answers. (Our very first benchmark run was also spoiled by a token limit where reasoning consumed `max_tokens: 500` and left empty replies counted as `unclear`; we raised the token budget, separated `no_answer` from `unclear`, and re-ran cleanly.) Keeping the LLM strictly for natural-language classification and screened micro-lessons made the system both faster and mathematically honest.
 
 ## Accomplishments that we're proud of
 - **67 / 67** in-library behaviors (1–3 deviations) confirmed in at most **1** extra question (`eval-a.json`).

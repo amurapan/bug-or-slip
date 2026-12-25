@@ -116,7 +116,7 @@ export function EvidenceZone({ diagnosis, onSubmitNextAnswer }: EvidenceZoneProp
           <div className="text-xs text-stone-700 border-t border-blue-200/70 pt-2.5">
             <div className="font-semibold mb-1.5">What surviving rules predict for this problem:</div>
             <div className="flex flex-wrap gap-2">
-              {diagnosis.nextQuestion.outcomes.slice(0, 6).map((out) => (
+              {diagnosis.nextQuestion.outcomes.map((out) => (
                 <button
                   key={out.answer}
                   type="button"

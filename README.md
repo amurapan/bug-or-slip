@@ -5,7 +5,7 @@
 ![Bug or Slip main interface](submission/screenshots/01-home-evidence.png)
 
 - **Live App:** https://bug-or-slip.vercel.app
-- **Demo Video:** [submission/video.mp4](submission/video.mp4) (with [captions.srt](submission/captions.srt))
+- **Demo Video:** *(YouTube link will be added after upload)* — local recording: [submission/video.mp4](submission/video.mp4) ([captions.srt](submission/captions.srt))
 - **Track:** AI + Education (ForgeHacks December 2026)
 
 ---
@@ -61,7 +61,7 @@ flowchart LR
 
 ## Why We Took Rule Search Away From the LLM
 
-Initially, we tested asking `openai/gpt-oss-120b` directly to infer the subtraction bug from examples. It produced inconsistent rules, hallucinated lookup tables on hard cases, and failed to isolate multi-bug rules. In our 24-student comparison (`eval/results/eval-e.json`) using the exact same 5 starting answers and rule catalog, the LLM returned `unclear` on all **24 / 24** students (**0** right), while our deterministic engine identified **24 / 24** right on the exact same 5 answers.
+Initially, we tested asking `openai/gpt-oss-120b` directly to infer the subtraction bug from examples. It produced inconsistent rules, misidentified multi-bug rules, and struggled to isolate the exact procedure. (Our first benchmark run was also spoiled by a token limit where reasoning consumed `max_tokens: 500` and returned empty replies; we fixed the budget, tracked `no_answer` separately from `unclear`, and re-ran.) In our 24-student comparison (`eval/results/eval-e.json`) using the exact same 5 starting answers and rule catalog, the LLM got **3 / 24** right, **5 / 24** confidently wrong, **16 / 24** `unclear`, and **0** no-reply, while our deterministic engine identified **24 / 24** right on the exact same 5 answers.
 
 So we drew a hard boundary: **code owns every number and every diagnosis; the LLM only translates between natural language and fixed IDs.**
 
@@ -77,7 +77,7 @@ All results are saved in `eval/results/` with timestamps, seeds, and code versio
 | **B. Random slips** (`eval-b.json`) | 1,800 simulated students (3 seeds × p={0.3, 0.6}) | **3 / 1,800 (0.17%)** false `CONFIRMED` | All 3 occurred at p=0.3 when two consecutive random `+100` slips matched `owedZero=nineStop` or `blank=ignoreOwed` |
 | **C. Out-of-library rules** (`eval-c.json`) | 10 custom rules written before running the engine | **10 / 10** rejected (`NO_SINGLE_RULE`), **0 / 10** false `CONFIRMED` | Small hand-written suite (10 rules) |
 | **D. Child's words** (`eval-d.json`) | 20 tuning + 20 held-out phrases (batches of 10) | **19 / 20** tuning, **19 / 20** held-out | Synthetic AI-authored phrases, not real children |
-| **E. Same-data LLM vs Engine** (`eval-e.json`) | 24 students from A, same 5 starting answers | LLM: **0 / 24** right (`24 unclear`); Engine: **24 / 24** right | Separate run with clarifying questions: Engine **24 / 24** (`max 1` extra) |
+| **E. Same-data LLM vs Engine** (`eval-e.json`) | 24 students from A, same 5 starting answers | LLM: **3 / 24** right, **5 / 24** wrong, **16 / 24** `unclear`, **0** no reply; Engine: **24 / 24** right | Separate run with clarifying questions: Engine **24 / 24** (`max 1` extra) |
 
 ---
 
