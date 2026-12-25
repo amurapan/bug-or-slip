@@ -1,51 +1,51 @@
 1
-00:00:00,009 --> 00:00:06,797
+00:00:00,011 --> 00:00:06,800
 A child wrote this. A red X says it is wrong. It does not say why.
 
 2
-00:00:06,847 --> 00:00:14,805
+00:00:06,850 --> 00:00:14,812
 28 different rules in our library produce exactly this answer. So we do not guess.
 
 3
-00:00:14,855 --> 00:00:21,951
+00:00:14,862 --> 00:00:21,926
 We ask the one problem that separates those rules best: 333 − 64.
 
 4
-00:00:22,001 --> 00:00:25,280
+00:00:21,976 --> 00:00:25,070
 This child answers 331.
 
 5
-00:00:25,330 --> 00:00:33,288
+00:00:25,120 --> 00:00:33,077
 27 rules are crossed out. One is left: always take the smaller digit from the larger.
 
 6
-00:00:33,338 --> 00:00:42,892
+00:00:33,127 --> 00:00:42,677
 Now it must prove itself. Before the child answers 20 − 12, we lock our prediction: 12.
 
 7
-00:00:42,942 --> 00:00:49,772
+00:00:42,727 --> 00:00:49,563
 The child writes 12. Confirmed. This is a bug, not a slip.
 
 8
-00:00:49,822 --> 00:00:59,174
+00:00:49,613 --> 00:00:58,996
 The teacher sees where each wrong digit came from, and a short lesson.
 
 9
-00:00:59,224 --> 00:01:08,184
+00:00:59,046 --> 00:01:08,004
 AI reads what the child says: “I borrowed one ten.” Code checks it against the work. They disagree.
 
 10
-00:01:08,234 --> 00:01:17,383
+00:01:08,054 --> 00:01:17,203
 AI only reads language. It never picks the diagnosis and never writes a number.
 
 11
-00:01:17,433 --> 00:01:24,396
+00:01:17,253 --> 00:01:24,214
 And when no single rule fits, it refuses to diagnose.
 
 12
-00:01:24,446 --> 00:01:36,427
+00:01:24,264 --> 00:01:36,248
 Tested on simulated students. A classroom trial is the next step.
 
 13
-00:01:36,477 --> 00:01:41,435
+00:01:36,298 --> 00:01:41,255
 Bug or slip? Now you can tell.

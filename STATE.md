@@ -16,9 +16,8 @@
   - E (`eval-e.json`): на тех же 5 стартовых ответах 24 учеников: `gpt-oss-120b` — 3/24 верно, 5/24 уверенно неверно, 16/24 `unclear`, 0 без ответа; движок — 24/24 верно (0 ложных). С уточняющими вопросами: 24/24 `CONFIRMED`, max 1 доп. вопрос.
 - [x] **Интерфейс и E2E (`tests/e2e.spec.ts`)**: сборка `npm run build` и Playwright-тесты в Chromium пройдены, на 360px нет горизонтального скролла, ключа в `dist/` нет.
 - [x] **Production (Vercel)**: выложено на `https://bug-or-slip.vercel.app`, проверены `GET /` (200), `POST /api/words` (200), `POST /api/lesson` (200), все 4 примера, `Try to fool it`, мобильная ширина 360px.
-- [x] **Материалы (`README.md`, `submission/`)**: README, `DEVPOST.md`, `VIDEO_SCRIPT.md`, `captions.srt`, обложка `1500×1000`, 5 скриншотов и видео `submission/video.mp4` (140 с).
+- [x] **Материалы (`README.md`, `submission/`)**: README, `DEVPOST.md`, `VIDEO_SCRIPT.md`, `captions.srt`, обложка `1500×1000`, 5 скриншотов с production и видео `submission/video.mp4` (101.3 с).
 
 ## Не проверено / Ограничения
 - Не проверялось реальными учителями и школьниками (все данные синтетические).
-- GitHub remote `git@github.com:amurapan/bug-or-slip.git` требует создания/доступа владельца (инструкция в `HUMAN_STEPS_RU.md`).
-- Загрузка видео и отправка формы Devpost выполняются владельцем.
+- Загрузка видео на YouTube и отправка формы Devpost выполняются владельцем.
