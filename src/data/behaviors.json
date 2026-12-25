@@ -1,0 +1,920 @@
+{
+  "totalRules": 405,
+  "distinctBehaviors": 76,
+  "domain": "10 <= a <= 999, 1 <= b <= a",
+  "pairCount": 499455,
+  "behaviors": [
+    {
+      "id": "correct",
+      "rule": {
+        "small": "borrow",
+        "zero": "asSmall",
+        "after": 1,
+        "owedZero": "correct",
+        "blank": "correct"
+      },
+      "deviations": 0,
+      "equivalentCount": 1
+    },
+    {
+      "id": "after=0",
+      "rule": {
+        "small": "borrow",
+        "zero": "asSmall",
+        "after": 0,
+        "owedZero": "correct",
+        "blank": "correct"
+      },
+      "deviations": 1,
+      "equivalentCount": 6
+    },
+    {
+      "id": "after=2",
+      "rule": {
+        "small": "borrow",
+        "zero": "asSmall",
+        "after": 2,
+        "owedZero": "correct",
+        "blank": "correct"
+      },
+      "deviations": 1,
+      "equivalentCount": 1
+    },
+    {
+      "id": "blank=ignoreOwed",
+      "rule": {
+        "small": "borrow",
+        "zero": "asSmall",
+        "after": 1,
+        "owedZero": "correct",
+        "blank": "ignoreOwed"
+      },
+      "deviations": 1,
+      "equivalentCount": 1
+    },
+    {
+      "id": "blank=zero",
+      "rule": {
+        "small": "borrow",
+        "zero": "asSmall",
+        "after": 1,
+        "owedZero": "correct",
+        "blank": "zero"
+      },
+      "deviations": 1,
+      "equivalentCount": 1
+    },
+    {
+      "id": "owedZero=ignore",
+      "rule": {
+        "small": "borrow",
+        "zero": "asSmall",
+        "after": 1,
+        "owedZero": "ignore",
+        "blank": "correct"
+      },
+      "deviations": 1,
+      "equivalentCount": 1
+    },
+    {
+      "id": "owedZero=nineStop",
+      "rule": {
+        "small": "borrow",
+        "zero": "asSmall",
+        "after": 1,
+        "owedZero": "nineStop",
+        "blank": "correct"
+      },
+      "deviations": 1,
+      "equivalentCount": 1
+    },
+    {
+      "id": "small=copyBottom",
+      "rule": {
+        "small": "copyBottom",
+        "zero": "asSmall",
+        "after": 1,
+        "owedZero": "correct",
+        "blank": "correct"
+      },
+      "deviations": 1,
+      "equivalentCount": 36
+    },
+    {
+      "id": "small=copyTop",
+      "rule": {
+        "small": "copyTop",
+        "zero": "asSmall",
+        "after": 1,
+        "owedZero": "correct",
+        "blank": "correct"
+      },
+      "deviations": 1,
+      "equivalentCount": 36
+    },
+    {
+      "id": "small=flip",
+      "rule": {
+        "small": "flip",
+        "zero": "asSmall",
+        "after": 1,
+        "owedZero": "correct",
+        "blank": "correct"
+      },
+      "deviations": 1,
+      "equivalentCount": 36
+    },
+    {
+      "id": "small=zero",
+      "rule": {
+        "small": "zero",
+        "zero": "asSmall",
+        "after": 1,
+        "owedZero": "correct",
+        "blank": "correct"
+      },
+      "deviations": 1,
+      "equivalentCount": 36
+    },
+    {
+      "id": "zero=copyBottom",
+      "rule": {
+        "small": "borrow",
+        "zero": "copyBottom",
+        "after": 1,
+        "owedZero": "correct",
+        "blank": "correct"
+      },
+      "deviations": 1,
+      "equivalentCount": 1
+    },
+    {
+      "id": "zero=zero",
+      "rule": {
+        "small": "borrow",
+        "zero": "zero",
+        "after": 1,
+        "owedZero": "correct",
+        "blank": "correct"
+      },
+      "deviations": 1,
+      "equivalentCount": 1
+    },
+    {
+      "id": "after=0+blank=zero",
+      "rule": {
+        "small": "borrow",
+        "zero": "asSmall",
+        "after": 0,
+        "owedZero": "correct",
+        "blank": "zero"
+      },
+      "deviations": 2,
+      "equivalentCount": 3
+    },
+    {
+      "id": "after=2+blank=ignoreOwed",
+      "rule": {
+        "small": "borrow",
+        "zero": "asSmall",
+        "after": 2,
+        "owedZero": "correct",
+        "blank": "ignoreOwed"
+      },
+      "deviations": 2,
+      "equivalentCount": 1
+    },
+    {
+      "id": "after=2+blank=zero",
+      "rule": {
+        "small": "borrow",
+        "zero": "asSmall",
+        "after": 2,
+        "owedZero": "correct",
+        "blank": "zero"
+      },
+      "deviations": 2,
+      "equivalentCount": 1
+    },
+    {
+      "id": "after=2+owedZero=ignore",
+      "rule": {
+        "small": "borrow",
+        "zero": "asSmall",
+        "after": 2,
+        "owedZero": "ignore",
+        "blank": "correct"
+      },
+      "deviations": 2,
+      "equivalentCount": 1
+    },
+    {
+      "id": "after=2+owedZero=nineStop",
+      "rule": {
+        "small": "borrow",
+        "zero": "asSmall",
+        "after": 2,
+        "owedZero": "nineStop",
+        "blank": "correct"
+      },
+      "deviations": 2,
+      "equivalentCount": 1
+    },
+    {
+      "id": "owedZero=ignore+blank=ignoreOwed",
+      "rule": {
+        "small": "borrow",
+        "zero": "asSmall",
+        "after": 1,
+        "owedZero": "ignore",
+        "blank": "ignoreOwed"
+      },
+      "deviations": 2,
+      "equivalentCount": 1
+    },
+    {
+      "id": "owedZero=ignore+blank=zero",
+      "rule": {
+        "small": "borrow",
+        "zero": "asSmall",
+        "after": 1,
+        "owedZero": "ignore",
+        "blank": "zero"
+      },
+      "deviations": 2,
+      "equivalentCount": 1
+    },
+    {
+      "id": "owedZero=nineStop+blank=ignoreOwed",
+      "rule": {
+        "small": "borrow",
+        "zero": "asSmall",
+        "after": 1,
+        "owedZero": "nineStop",
+        "blank": "ignoreOwed"
+      },
+      "deviations": 2,
+      "equivalentCount": 1
+    },
+    {
+      "id": "owedZero=nineStop+blank=zero",
+      "rule": {
+        "small": "borrow",
+        "zero": "asSmall",
+        "after": 1,
+        "owedZero": "nineStop",
+        "blank": "zero"
+      },
+      "deviations": 2,
+      "equivalentCount": 1
+    },
+    {
+      "id": "small=copyBottom+blank=zero",
+      "rule": {
+        "small": "copyBottom",
+        "zero": "asSmall",
+        "after": 1,
+        "owedZero": "correct",
+        "blank": "zero"
+      },
+      "deviations": 2,
+      "equivalentCount": 18
+    },
+    {
+      "id": "small=copyBottom+zero=zero",
+      "rule": {
+        "small": "copyBottom",
+        "zero": "zero",
+        "after": 1,
+        "owedZero": "correct",
+        "blank": "correct"
+      },
+      "deviations": 2,
+      "equivalentCount": 18
+    },
+    {
+      "id": "small=copyTop+blank=zero",
+      "rule": {
+        "small": "copyTop",
+        "zero": "asSmall",
+        "after": 1,
+        "owedZero": "correct",
+        "blank": "zero"
+      },
+      "deviations": 2,
+      "equivalentCount": 18
+    },
+    {
+      "id": "small=copyTop+zero=copyBottom",
+      "rule": {
+        "small": "copyTop",
+        "zero": "copyBottom",
+        "after": 1,
+        "owedZero": "correct",
+        "blank": "correct"
+      },
+      "deviations": 2,
+      "equivalentCount": 18
+    },
+    {
+      "id": "small=flip+blank=zero",
+      "rule": {
+        "small": "flip",
+        "zero": "asSmall",
+        "after": 1,
+        "owedZero": "correct",
+        "blank": "zero"
+      },
+      "deviations": 2,
+      "equivalentCount": 18
+    },
+    {
+      "id": "small=flip+zero=zero",
+      "rule": {
+        "small": "flip",
+        "zero": "zero",
+        "after": 1,
+        "owedZero": "correct",
+        "blank": "correct"
+      },
+      "deviations": 2,
+      "equivalentCount": 18
+    },
+    {
+      "id": "small=zero+blank=zero",
+      "rule": {
+        "small": "zero",
+        "zero": "asSmall",
+        "after": 1,
+        "owedZero": "correct",
+        "blank": "zero"
+      },
+      "deviations": 2,
+      "equivalentCount": 18
+    },
+    {
+      "id": "small=zero+zero=copyBottom",
+      "rule": {
+        "small": "zero",
+        "zero": "copyBottom",
+        "after": 1,
+        "owedZero": "correct",
+        "blank": "correct"
+      },
+      "deviations": 2,
+      "equivalentCount": 18
+    },
+    {
+      "id": "zero=copyBottom+after=0",
+      "rule": {
+        "small": "borrow",
+        "zero": "copyBottom",
+        "after": 0,
+        "owedZero": "correct",
+        "blank": "correct"
+      },
+      "deviations": 2,
+      "equivalentCount": 6
+    },
+    {
+      "id": "zero=copyBottom+after=2",
+      "rule": {
+        "small": "borrow",
+        "zero": "copyBottom",
+        "after": 2,
+        "owedZero": "correct",
+        "blank": "correct"
+      },
+      "deviations": 2,
+      "equivalentCount": 1
+    },
+    {
+      "id": "zero=copyBottom+blank=ignoreOwed",
+      "rule": {
+        "small": "borrow",
+        "zero": "copyBottom",
+        "after": 1,
+        "owedZero": "correct",
+        "blank": "ignoreOwed"
+      },
+      "deviations": 2,
+      "equivalentCount": 1
+    },
+    {
+      "id": "zero=copyBottom+blank=zero",
+      "rule": {
+        "small": "borrow",
+        "zero": "copyBottom",
+        "after": 1,
+        "owedZero": "correct",
+        "blank": "zero"
+      },
+      "deviations": 2,
+      "equivalentCount": 1
+    },
+    {
+      "id": "zero=copyBottom+owedZero=ignore",
+      "rule": {
+        "small": "borrow",
+        "zero": "copyBottom",
+        "after": 1,
+        "owedZero": "ignore",
+        "blank": "correct"
+      },
+      "deviations": 2,
+      "equivalentCount": 1
+    },
+    {
+      "id": "zero=copyBottom+owedZero=nineStop",
+      "rule": {
+        "small": "borrow",
+        "zero": "copyBottom",
+        "after": 1,
+        "owedZero": "nineStop",
+        "blank": "correct"
+      },
+      "deviations": 2,
+      "equivalentCount": 1
+    },
+    {
+      "id": "zero=zero+after=0",
+      "rule": {
+        "small": "borrow",
+        "zero": "zero",
+        "after": 0,
+        "owedZero": "correct",
+        "blank": "correct"
+      },
+      "deviations": 2,
+      "equivalentCount": 6
+    },
+    {
+      "id": "zero=zero+after=2",
+      "rule": {
+        "small": "borrow",
+        "zero": "zero",
+        "after": 2,
+        "owedZero": "correct",
+        "blank": "correct"
+      },
+      "deviations": 2,
+      "equivalentCount": 1
+    },
+    {
+      "id": "zero=zero+blank=ignoreOwed",
+      "rule": {
+        "small": "borrow",
+        "zero": "zero",
+        "after": 1,
+        "owedZero": "correct",
+        "blank": "ignoreOwed"
+      },
+      "deviations": 2,
+      "equivalentCount": 1
+    },
+    {
+      "id": "zero=zero+blank=zero",
+      "rule": {
+        "small": "borrow",
+        "zero": "zero",
+        "after": 1,
+        "owedZero": "correct",
+        "blank": "zero"
+      },
+      "deviations": 2,
+      "equivalentCount": 1
+    },
+    {
+      "id": "zero=zero+owedZero=ignore",
+      "rule": {
+        "small": "borrow",
+        "zero": "zero",
+        "after": 1,
+        "owedZero": "ignore",
+        "blank": "correct"
+      },
+      "deviations": 2,
+      "equivalentCount": 1
+    },
+    {
+      "id": "zero=zero+owedZero=nineStop",
+      "rule": {
+        "small": "borrow",
+        "zero": "zero",
+        "after": 1,
+        "owedZero": "nineStop",
+        "blank": "correct"
+      },
+      "deviations": 2,
+      "equivalentCount": 1
+    },
+    {
+      "id": "after=2+owedZero=ignore+blank=ignoreOwed",
+      "rule": {
+        "small": "borrow",
+        "zero": "asSmall",
+        "after": 2,
+        "owedZero": "ignore",
+        "blank": "ignoreOwed"
+      },
+      "deviations": 3,
+      "equivalentCount": 1
+    },
+    {
+      "id": "after=2+owedZero=ignore+blank=zero",
+      "rule": {
+        "small": "borrow",
+        "zero": "asSmall",
+        "after": 2,
+        "owedZero": "ignore",
+        "blank": "zero"
+      },
+      "deviations": 3,
+      "equivalentCount": 1
+    },
+    {
+      "id": "after=2+owedZero=nineStop+blank=ignoreOwed",
+      "rule": {
+        "small": "borrow",
+        "zero": "asSmall",
+        "after": 2,
+        "owedZero": "nineStop",
+        "blank": "ignoreOwed"
+      },
+      "deviations": 3,
+      "equivalentCount": 1
+    },
+    {
+      "id": "after=2+owedZero=nineStop+blank=zero",
+      "rule": {
+        "small": "borrow",
+        "zero": "asSmall",
+        "after": 2,
+        "owedZero": "nineStop",
+        "blank": "zero"
+      },
+      "deviations": 3,
+      "equivalentCount": 1
+    },
+    {
+      "id": "small=copyBottom+zero=zero+blank=zero",
+      "rule": {
+        "small": "copyBottom",
+        "zero": "zero",
+        "after": 1,
+        "owedZero": "correct",
+        "blank": "zero"
+      },
+      "deviations": 3,
+      "equivalentCount": 9
+    },
+    {
+      "id": "small=copyTop+zero=copyBottom+blank=zero",
+      "rule": {
+        "small": "copyTop",
+        "zero": "copyBottom",
+        "after": 1,
+        "owedZero": "correct",
+        "blank": "zero"
+      },
+      "deviations": 3,
+      "equivalentCount": 9
+    },
+    {
+      "id": "small=flip+zero=zero+blank=zero",
+      "rule": {
+        "small": "flip",
+        "zero": "zero",
+        "after": 1,
+        "owedZero": "correct",
+        "blank": "zero"
+      },
+      "deviations": 3,
+      "equivalentCount": 9
+    },
+    {
+      "id": "small=zero+zero=copyBottom+blank=zero",
+      "rule": {
+        "small": "zero",
+        "zero": "copyBottom",
+        "after": 1,
+        "owedZero": "correct",
+        "blank": "zero"
+      },
+      "deviations": 3,
+      "equivalentCount": 9
+    },
+    {
+      "id": "zero=copyBottom+after=0+blank=zero",
+      "rule": {
+        "small": "borrow",
+        "zero": "copyBottom",
+        "after": 0,
+        "owedZero": "correct",
+        "blank": "zero"
+      },
+      "deviations": 3,
+      "equivalentCount": 3
+    },
+    {
+      "id": "zero=copyBottom+after=2+blank=ignoreOwed",
+      "rule": {
+        "small": "borrow",
+        "zero": "copyBottom",
+        "after": 2,
+        "owedZero": "correct",
+        "blank": "ignoreOwed"
+      },
+      "deviations": 3,
+      "equivalentCount": 1
+    },
+    {
+      "id": "zero=copyBottom+after=2+blank=zero",
+      "rule": {
+        "small": "borrow",
+        "zero": "copyBottom",
+        "after": 2,
+        "owedZero": "correct",
+        "blank": "zero"
+      },
+      "deviations": 3,
+      "equivalentCount": 1
+    },
+    {
+      "id": "zero=copyBottom+after=2+owedZero=ignore",
+      "rule": {
+        "small": "borrow",
+        "zero": "copyBottom",
+        "after": 2,
+        "owedZero": "ignore",
+        "blank": "correct"
+      },
+      "deviations": 3,
+      "equivalentCount": 1
+    },
+    {
+      "id": "zero=copyBottom+after=2+owedZero=nineStop",
+      "rule": {
+        "small": "borrow",
+        "zero": "copyBottom",
+        "after": 2,
+        "owedZero": "nineStop",
+        "blank": "correct"
+      },
+      "deviations": 3,
+      "equivalentCount": 1
+    },
+    {
+      "id": "zero=copyBottom+owedZero=ignore+blank=ignoreOwed",
+      "rule": {
+        "small": "borrow",
+        "zero": "copyBottom",
+        "after": 1,
+        "owedZero": "ignore",
+        "blank": "ignoreOwed"
+      },
+      "deviations": 3,
+      "equivalentCount": 1
+    },
+    {
+      "id": "zero=copyBottom+owedZero=ignore+blank=zero",
+      "rule": {
+        "small": "borrow",
+        "zero": "copyBottom",
+        "after": 1,
+        "owedZero": "ignore",
+        "blank": "zero"
+      },
+      "deviations": 3,
+      "equivalentCount": 1
+    },
+    {
+      "id": "zero=copyBottom+owedZero=nineStop+blank=ignoreOwed",
+      "rule": {
+        "small": "borrow",
+        "zero": "copyBottom",
+        "after": 1,
+        "owedZero": "nineStop",
+        "blank": "ignoreOwed"
+      },
+      "deviations": 3,
+      "equivalentCount": 1
+    },
+    {
+      "id": "zero=copyBottom+owedZero=nineStop+blank=zero",
+      "rule": {
+        "small": "borrow",
+        "zero": "copyBottom",
+        "after": 1,
+        "owedZero": "nineStop",
+        "blank": "zero"
+      },
+      "deviations": 3,
+      "equivalentCount": 1
+    },
+    {
+      "id": "zero=zero+after=0+blank=zero",
+      "rule": {
+        "small": "borrow",
+        "zero": "zero",
+        "after": 0,
+        "owedZero": "correct",
+        "blank": "zero"
+      },
+      "deviations": 3,
+      "equivalentCount": 3
+    },
+    {
+      "id": "zero=zero+after=2+blank=ignoreOwed",
+      "rule": {
+        "small": "borrow",
+        "zero": "zero",
+        "after": 2,
+        "owedZero": "correct",
+        "blank": "ignoreOwed"
+      },
+      "deviations": 3,
+      "equivalentCount": 1
+    },
+    {
+      "id": "zero=zero+after=2+blank=zero",
+      "rule": {
+        "small": "borrow",
+        "zero": "zero",
+        "after": 2,
+        "owedZero": "correct",
+        "blank": "zero"
+      },
+      "deviations": 3,
+      "equivalentCount": 1
+    },
+    {
+      "id": "zero=zero+after=2+owedZero=ignore",
+      "rule": {
+        "small": "borrow",
+        "zero": "zero",
+        "after": 2,
+        "owedZero": "ignore",
+        "blank": "correct"
+      },
+      "deviations": 3,
+      "equivalentCount": 1
+    },
+    {
+      "id": "zero=zero+after=2+owedZero=nineStop",
+      "rule": {
+        "small": "borrow",
+        "zero": "zero",
+        "after": 2,
+        "owedZero": "nineStop",
+        "blank": "correct"
+      },
+      "deviations": 3,
+      "equivalentCount": 1
+    },
+    {
+      "id": "zero=zero+owedZero=ignore+blank=ignoreOwed",
+      "rule": {
+        "small": "borrow",
+        "zero": "zero",
+        "after": 1,
+        "owedZero": "ignore",
+        "blank": "ignoreOwed"
+      },
+      "deviations": 3,
+      "equivalentCount": 1
+    },
+    {
+      "id": "zero=zero+owedZero=ignore+blank=zero",
+      "rule": {
+        "small": "borrow",
+        "zero": "zero",
+        "after": 1,
+        "owedZero": "ignore",
+        "blank": "zero"
+      },
+      "deviations": 3,
+      "equivalentCount": 1
+    },
+    {
+      "id": "zero=zero+owedZero=nineStop+blank=ignoreOwed",
+      "rule": {
+        "small": "borrow",
+        "zero": "zero",
+        "after": 1,
+        "owedZero": "nineStop",
+        "blank": "ignoreOwed"
+      },
+      "deviations": 3,
+      "equivalentCount": 1
+    },
+    {
+      "id": "zero=zero+owedZero=nineStop+blank=zero",
+      "rule": {
+        "small": "borrow",
+        "zero": "zero",
+        "after": 1,
+        "owedZero": "nineStop",
+        "blank": "zero"
+      },
+      "deviations": 3,
+      "equivalentCount": 1
+    },
+    {
+      "id": "zero=copyBottom+after=2+owedZero=ignore+blank=ignoreOwed",
+      "rule": {
+        "small": "borrow",
+        "zero": "copyBottom",
+        "after": 2,
+        "owedZero": "ignore",
+        "blank": "ignoreOwed"
+      },
+      "deviations": 4,
+      "equivalentCount": 1
+    },
+    {
+      "id": "zero=copyBottom+after=2+owedZero=ignore+blank=zero",
+      "rule": {
+        "small": "borrow",
+        "zero": "copyBottom",
+        "after": 2,
+        "owedZero": "ignore",
+        "blank": "zero"
+      },
+      "deviations": 4,
+      "equivalentCount": 1
+    },
+    {
+      "id": "zero=copyBottom+after=2+owedZero=nineStop+blank=ignoreOwed",
+      "rule": {
+        "small": "borrow",
+        "zero": "copyBottom",
+        "after": 2,
+        "owedZero": "nineStop",
+        "blank": "ignoreOwed"
+      },
+      "deviations": 4,
+      "equivalentCount": 1
+    },
+    {
+      "id": "zero=copyBottom+after=2+owedZero=nineStop+blank=zero",
+      "rule": {
+        "small": "borrow",
+        "zero": "copyBottom",
+        "after": 2,
+        "owedZero": "nineStop",
+        "blank": "zero"
+      },
+      "deviations": 4,
+      "equivalentCount": 1
+    },
+    {
+      "id": "zero=zero+after=2+owedZero=ignore+blank=ignoreOwed",
+      "rule": {
+        "small": "borrow",
+        "zero": "zero",
+        "after": 2,
+        "owedZero": "ignore",
+        "blank": "ignoreOwed"
+      },
+      "deviations": 4,
+      "equivalentCount": 1
+    },
+    {
+      "id": "zero=zero+after=2+owedZero=ignore+blank=zero",
+      "rule": {
+        "small": "borrow",
+        "zero": "zero",
+        "after": 2,
+        "owedZero": "ignore",
+        "blank": "zero"
+      },
+      "deviations": 4,
+      "equivalentCount": 1
+    },
+    {
+      "id": "zero=zero+after=2+owedZero=nineStop+blank=ignoreOwed",
+      "rule": {
+        "small": "borrow",
+        "zero": "zero",
+        "after": 2,
+        "owedZero": "nineStop",
+        "blank": "ignoreOwed"
+      },
+      "deviations": 4,
+      "equivalentCount": 1
+    },
+    {
+      "id": "zero=zero+after=2+owedZero=nineStop+blank=zero",
+      "rule": {
+        "small": "borrow",
+        "zero": "zero",
+        "after": 2,
+        "owedZero": "nineStop",
+        "blank": "zero"
+      },
+      "deviations": 4,
+      "equivalentCount": 1
+    }
+  ]
+}
