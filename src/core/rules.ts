@@ -6,7 +6,7 @@ import type {
   Rule,
   SmallRule,
   ZeroRule,
-} from './types';
+} from './types.js';
 
 export const SMALL_VALUES: readonly SmallRule[] = [
   'borrow',

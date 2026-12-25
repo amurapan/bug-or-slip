@@ -1,6 +1,6 @@
-import { extractJsonObject } from './words';
-import type { LessonContent, Rule } from './types';
-import { getRuleFeatureIds } from './explain';
+import { extractJsonObject } from './words.js';
+import type { LessonContent, Rule } from './types.js';
+import { getRuleFeatureIds } from './explain.js';
 
 const NUMBER_WORD_REGEX =
   /\b(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\b/i;

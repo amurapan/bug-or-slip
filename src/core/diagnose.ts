@@ -1,11 +1,11 @@
-import { isCorrectRule, solveRule } from './rules';
+import { isCorrectRule, solveRule } from './rules.js';
 import type {
   BehaviorEntry,
   DiagnosisResult,
   LockedPrediction,
   NextQuestion,
   ProblemAnswer,
-} from './types';
+} from './types.js';
 
 export const NO_SINGLE_RULE_MESSAGE =
   'No single rule in our library explains all of these answers. This may be a slip, or a rule we do not know.';

@@ -1,4 +1,4 @@
-import { parseBeliefResponse } from '../src/core/words';
+import { parseBeliefResponse } from '../src/core/words.js';
 import {
   type ApiRequest,
   type ApiResponse,
@@ -7,7 +7,7 @@ import {
   isRateLimited,
   readJsonBody,
   sendJson,
-} from './_shared';
+} from './_shared.js';
 
 export const WORDS_SYSTEM_PROMPT = `You classify a child's short explanation of how they did column subtraction into ONE belief ID.
 

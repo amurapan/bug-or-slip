@@ -1,6 +1,6 @@
-import { BEHAVIORS } from '../src/core/behaviors';
-import { describeRulePlain } from '../src/core/explain';
-import { getFallbackLesson, validateLessonResponse } from '../src/core/lesson';
+import { BEHAVIORS } from '../src/core/behaviors.js';
+import { describeRulePlain } from '../src/core/explain.js';
+import { getFallbackLesson, validateLessonResponse } from '../src/core/lesson.js';
 import {
   type ApiRequest,
   type ApiResponse,
@@ -9,7 +9,7 @@ import {
   isRateLimited,
   readJsonBody,
   sendJson,
-} from './_shared';
+} from './_shared.js';
 
 const LESSON_SYSTEM_PROMPT = `You write a short, encouraging micro-lesson for a child who has a specific subtraction misconception.
 

@@ -1,6 +1,6 @@
-import { QUESTION_POOL } from './diagnose';
-import { solveRule, traceSolve } from './rules';
-import type { BehaviorEntry, ColumnStep, ProblemAnswer, Rule } from './types';
+import { QUESTION_POOL } from './diagnose.js';
+import { solveRule, traceSolve } from './rules.js';
+import type { BehaviorEntry, ColumnStep, ProblemAnswer, Rule } from './types.js';
 
 const FEATURE_DESCRIPTIONS: Record<string, string> = {
   'small=flip': 'When the top digit is smaller than the bottom digit, subtracts top from bottom instead of borrowing.',

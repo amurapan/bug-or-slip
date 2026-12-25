@@ -1,5 +1,5 @@
-import { getRuleFeatureIds } from './explain';
-import type { BehaviorEntry, BeliefId, WordsComparison } from './types';
+import { getRuleFeatureIds } from './explain.js';
+import type { BehaviorEntry, BeliefId, WordsComparison } from './types.js';
 
 export const VALID_BELIEF_IDS: readonly BeliefId[] = [
   'small=flip',
