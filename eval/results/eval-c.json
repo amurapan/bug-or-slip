@@ -1,0 +1,112 @@
+{
+  "eval": "C_out_of_library_rules",
+  "date": "2026-12-25T20:01:19.429Z",
+  "seed": null,
+  "codeVersion": "434ca89",
+  "totalCases": 10,
+  "rejectedCount": 10,
+  "falseConfirmedCount": 0,
+  "falseConfirmedRate": 0,
+  "cases": [
+    {
+      "id": "add_instead_of_subtract",
+      "description": "Adds digits mod 10 column by column instead of subtracting.",
+      "expectedStatus": "NO_SINGLE_RULE",
+      "actualStatus": "NO_SINGLE_RULE",
+      "isCorrectRejection": true,
+      "isFalseConfirmed": false,
+      "matchedRuleId": null,
+      "extraQuestions": 0
+    },
+    {
+      "id": "always_off_by_one_plus",
+      "description": "Subtracts correctly, then adds 1 to the final answer.",
+      "expectedStatus": "NO_SINGLE_RULE",
+      "actualStatus": "NO_SINGLE_RULE",
+      "isCorrectRejection": true,
+      "isFalseConfirmed": false,
+      "matchedRuleId": null,
+      "extraQuestions": 0
+    },
+    {
+      "id": "always_borrow_even_when_larger",
+      "description": "Always borrows 10 and reduces next column by 1 even when top >= bottom.",
+      "expectedStatus": "NO_SINGLE_RULE",
+      "actualStatus": "NO_SINGLE_RULE",
+      "isCorrectRejection": true,
+      "isFalseConfirmed": false,
+      "matchedRuleId": null,
+      "extraQuestions": 0
+    },
+    {
+      "id": "borrow_from_two_columns_left",
+      "description": "When top < bottom, adds 10 and reduces column i+2 instead of i+1.",
+      "expectedStatus": "NO_SINGLE_RULE",
+      "actualStatus": "NO_SINGLE_RULE",
+      "isCorrectRejection": true,
+      "isFalseConfirmed": false,
+      "matchedRuleId": null,
+      "extraQuestions": 0
+    },
+    {
+      "id": "zero_top_always_nine",
+      "description": "Whenever top digit is 0, writes 9 regardless of bottom digit.",
+      "expectedStatus": "NO_SINGLE_RULE",
+      "actualStatus": "NO_SINGLE_RULE",
+      "isCorrectRejection": true,
+      "isFalseConfirmed": false,
+      "matchedRuleId": null,
+      "extraQuestions": 0
+    },
+    {
+      "id": "flip_and_still_borrow",
+      "description": "When top < bottom, flips |t - y| AND still subtracts 1 from the next column.",
+      "expectedStatus": "NO_SINGLE_RULE",
+      "actualStatus": "NO_SINGLE_RULE",
+      "isCorrectRejection": true,
+      "isFalseConfirmed": false,
+      "matchedRuleId": null,
+      "extraQuestions": 0
+    },
+    {
+      "id": "round_diff_to_ten",
+      "description": "Computes a - b and rounds down to nearest multiple of 10.",
+      "expectedStatus": "NO_SINGLE_RULE",
+      "actualStatus": "NO_SINGLE_RULE",
+      "isCorrectRejection": true,
+      "isFalseConfirmed": false,
+      "matchedRuleId": null,
+      "extraQuestions": 0
+    },
+    {
+      "id": "borrow_sets_next_to_zero",
+      "description": "When top < bottom, adds 10 and sets the next top digit to 0.",
+      "expectedStatus": "NO_SINGLE_RULE",
+      "actualStatus": "NO_SINGLE_RULE",
+      "isCorrectRejection": true,
+      "isFalseConfirmed": false,
+      "matchedRuleId": null,
+      "extraQuestions": 0
+    },
+    {
+      "id": "ones_always_flipped_tens_borrowed",
+      "description": "Flips in the ones column, but borrows normally in tens/hundreds.",
+      "expectedStatus": "NO_SINGLE_RULE",
+      "actualStatus": "NO_SINGLE_RULE",
+      "isCorrectRejection": true,
+      "isFalseConfirmed": false,
+      "matchedRuleId": null,
+      "extraQuestions": 0
+    },
+    {
+      "id": "carry_borrow_right_not_left",
+      "description": "When top < bottom in a column, reduces the ones digit by 1 instead of the tens.",
+      "expectedStatus": "NO_SINGLE_RULE",
+      "actualStatus": "NO_SINGLE_RULE",
+      "isCorrectRejection": true,
+      "isFalseConfirmed": false,
+      "matchedRuleId": null,
+      "extraQuestions": 0
+    }
+  ]
+}

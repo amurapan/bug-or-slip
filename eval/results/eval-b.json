@@ -1,0 +1,110 @@
+{
+  "eval": "B_random_slips",
+  "date": "2026-12-25T20:01:19.429Z",
+  "seeds": [
+    7,
+    42,
+    2026
+  ],
+  "codeVersion": "434ca89",
+  "totalCases": 1800,
+  "totalFalseConfirmed": 3,
+  "runs": [
+    {
+      "seed": 7,
+      "slipProbability": 0.3,
+      "cases": 300,
+      "outcomes": {
+        "NO_SINGLE_RULE": 241,
+        "ALL_CORRECT": 58,
+        "CONFIRMED": 1
+      },
+      "falseConfirmed": 1,
+      "errors": [
+        {
+          "index": 187,
+          "status": "CONFIRMED",
+          "matchedRuleId": "owedZero=nineStop",
+          "extraQuestions": 1,
+          "initialCandidates": 1,
+          "totalProblems": 6
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "slipProbability": 0.6,
+      "cases": 300,
+      "outcomes": {
+        "NO_SINGLE_RULE": 298,
+        "ALL_CORRECT": 2
+      },
+      "falseConfirmed": 0,
+      "errors": []
+    },
+    {
+      "seed": 42,
+      "slipProbability": 0.3,
+      "cases": 300,
+      "outcomes": {
+        "ALL_CORRECT": 39,
+        "NO_SINGLE_RULE": 260,
+        "CONFIRMED": 1
+      },
+      "falseConfirmed": 1,
+      "errors": [
+        {
+          "index": 160,
+          "status": "CONFIRMED",
+          "matchedRuleId": "blank=ignoreOwed",
+          "extraQuestions": 1,
+          "initialCandidates": 1,
+          "totalProblems": 6
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "slipProbability": 0.6,
+      "cases": 300,
+      "outcomes": {
+        "NO_SINGLE_RULE": 295,
+        "ALL_CORRECT": 5
+      },
+      "falseConfirmed": 0,
+      "errors": []
+    },
+    {
+      "seed": 2026,
+      "slipProbability": 0.3,
+      "cases": 300,
+      "outcomes": {
+        "NO_SINGLE_RULE": 252,
+        "ALL_CORRECT": 47,
+        "CONFIRMED": 1
+      },
+      "falseConfirmed": 1,
+      "errors": [
+        {
+          "index": 168,
+          "status": "CONFIRMED",
+          "matchedRuleId": "owedZero=nineStop",
+          "extraQuestions": 1,
+          "initialCandidates": 1,
+          "totalProblems": 6
+        }
+      ]
+    },
+    {
+      "seed": 2026,
+      "slipProbability": 0.6,
+      "cases": 300,
+      "outcomes": {
+        "NO_SINGLE_RULE": 299,
+        "ALL_CORRECT": 1
+      },
+      "falseConfirmed": 0,
+      "errors": []
+    }
+  ]
+}

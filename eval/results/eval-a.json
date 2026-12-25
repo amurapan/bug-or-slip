@@ -1,0 +1,40 @@
+{
+  "eval": "A_known_in_library_rules",
+  "date": "2026-12-25T20:01:19.429Z",
+  "seed": null,
+  "codeVersion": "434ca89",
+  "limitation": "Tests only rules inside our 5-feature library (1 to 3 deviations).",
+  "totalCases": 67,
+  "confirmedRight": 67,
+  "maxExtraQuestions": 1,
+  "byDeviation": [
+    {
+      "deviations": 1,
+      "total": 12,
+      "confirmedRight": 12,
+      "wrong": 0,
+      "meanExtraQuestions": 1,
+      "maxExtraQuestions": 1,
+      "meanInitialCandidates": 1
+    },
+    {
+      "deviations": 2,
+      "total": 29,
+      "confirmedRight": 29,
+      "wrong": 0,
+      "meanExtraQuestions": 1,
+      "maxExtraQuestions": 1,
+      "meanInitialCandidates": 1
+    },
+    {
+      "deviations": 3,
+      "total": 26,
+      "confirmedRight": 26,
+      "wrong": 0,
+      "meanExtraQuestions": 1,
+      "maxExtraQuestions": 1,
+      "meanInitialCandidates": 1
+    }
+  ],
+  "errors": []
+}
